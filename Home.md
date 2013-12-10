@@ -2,4 +2,8 @@ Schema-free, structured storage inside a RDBMS. Use a `VARCHAR`, `TEXT`, `CLOB`,
 
 * [Why use `flex_columns`? What does it do?](wiki/Why-Use-flex_columns%3F)
 * [What `flex_columns` is NOT good for](wiki/What-flex_columns-Is-Not-Good-For)
-* Introduction: [installation](wiki/Installation), [getting started](wiki/Getting-Started), [migrating existing JSON columns](wiki/Migrating)
+* Introduction: [installation](wiki/Installation), [usage](wiki/Usage), [migrating existing JSON columns](wiki/Migrating-Existing-Columns)
+* Data Control: [using validations](wiki/Validations), [column compression](wiki/Compression), [JSON aliases](wiki/JSON-Aliases)
+* Method Semantics: [controlling method delegation](wiki/Controlling-Method-Delegation), [making methods private](wiki/Private-Methods), [including columns across tables](wiki/Including-Columns)
+* API: [bulk operations](wiki/Bulk-Operations), [API](wiki/API), [notifications](wiki/Notifications)
+* [Support Matrix](wiki/Support-Matrix), [Running Specs](wiki/Running-Specs)
