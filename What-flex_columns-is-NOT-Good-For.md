@@ -11,7 +11,7 @@ These are all bad ideas for using `flex_columns`, mapped to the reasons why it's
 
 Reasons those things are a bad idea:
 
-[1] Deserializing JSON, while fast, is still considerably more expensive than getting this data in individual columns from a database.
-[2] You can't "partially retrieve" or "partially deserialize" JSON and just grab one data item from it &mdash; once you touch it, you're getting all of it.
-[3] Relying on being able to index a JSON-formatted column is probably a pretty bad idea. PostgreSQL can create indices on individual fields of JSON columns using its support for JSON types; MySQL is more limited. Either way, if you need the attribute to be queryable, you're better off putting it in a normal column, not a flex column.
-[4] JSON columns are considerably less efficient (in terms of number of bytes used) for storing data than native database types. This will cause your database size to grow; the additional disk used is probably a mere annoyance, but the additional RAM required to effectively cache your database can be very important.
+# Deserializing JSON, while fast, is still considerably more expensive than getting this data in individual columns from a database.
+# You can't "partially retrieve" or "partially deserialize" JSON and just grab one data item from it &mdash; once you touch it, you're getting all of it.
+# Relying on being able to index a JSON-formatted column is probably a pretty bad idea. PostgreSQL can create indices on individual fields of JSON columns using its support for JSON types; MySQL is more limited. Either way, if you need the attribute to be queryable, you're better off putting it in a normal column, not a flex column.
+# JSON columns are considerably less efficient (in terms of number of bytes used) for storing data than native database types. This will cause your database size to grow; the additional disk used is probably a mere annoyance, but the additional RAM required to effectively cache your database can be very important.
