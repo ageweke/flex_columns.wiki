@@ -9,4 +9,5 @@ So, you want to use your first flex column? Here are the steps:
         field :bar
       end
     end
+
 * You're all ready to go.
