@@ -19,6 +19,7 @@ You're all ready to go. By default, your new fields will happily store any value
 
 When you're ready, here's additional reading on things you may want to do or customize:
 
+* Define (custom methods)[Custom-Methods] on your flex column or (override the built-in ones)[Overriding-Methods], just like you can with an ActiveRecord class
 * Limit the data that can be set using [validations](Validations) or [types](Types), which are just shorthand for validations;
 * Control which methods get exposed where using [delegation control](Controlling-Method-Delegation) or [private methods](Private-Methods);
 * Break your column out into a separate table with a `has_one` association, but make the methods automatically delegated using [cross-table column inclusion](Including-Columns)
