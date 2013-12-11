@@ -24,4 +24,4 @@ You can declare validations either inside the flex column or outside; either wil
     user.errors[:max_number_of_emails_per_week] # => [ 'must be less than or equal to 20' ]
     user.errors[:'user_attributes.background_color'] # => [ 'must be in the list' ]
 
-Note the distinction above between error keys that are prefixed with `user_attributes.` and those that aren't; the former come from validations declared within the flex column, and the latter from validations declared directly within the `User` class. This is related to another point: *in order to declare validations outside of the flex-column definition, those attributes must be exposed directly on the outer class*. 
+Note the distinction above between error keys that are prefixed with `user_attributes.` and those that aren't; the former come from validations declared within the flex column, and the latter from validations declared directly within the `User` class. This is related to another point: **in order to declare validations outside of the flex-column definition, those attributes must be exposed directly on the outer class**. 
