@@ -1,4 +1,4 @@
-`flex_columns` is designed to give you "as much schema as you want, but no more". As a result, by default, it allows you to store any data you want in each field. However, you can constrain this using the exact same way you constrain it in any ActiveRecord model: using (ActiveModel validations)[http://edgeguides.rubyonrails.org/active_record_validations.html]. `flex_columns` also provides a ["types"](Types) shorthand that declares validations for you based on migration-style syntax.
+`flex_columns` is designed to give you "as much schema as you want, but no more". As a result, by default, it allows you to store any data you want in each field. However, you can constrain this using the exact same way you constrain it in any ActiveRecord model: using [ActiveModel validations](http://edgeguides.rubyonrails.org/active_record_validations.html). `flex_columns` also provides a ["types"](Types) shorthand that declares validations for you based on migration-style syntax.
 
 You can declare validations either inside the flex column or outside; either will work, and, if both are declared, they will both apply:
 
