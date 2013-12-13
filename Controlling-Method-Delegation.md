@@ -41,4 +41,4 @@ If, however, you pass `:delegate => false` to the declaration of the flex column
     my_user.user_attributes.maximum_emails_per_week # => 8
     my_user.user_attributes.background_color = :green
 
-If you 
+If you want to delegate some methods and not others, simply pass `:delegate => false`, and then create delegate methods yourself &mdash; or use ActiveSupport's [#delegate method](http://guides.rubyonrails.org/active_support_core_extensions.html#method-delegation) to make it easy for you.
