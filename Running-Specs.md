@@ -36,4 +36,4 @@ The keys are as follows:
 
 Once you've done this, you can run the system specs using `bundle exec rspec spec/flex_columns/system`. (Or run them along with the unit specs with a simple `bundle exec rspec spec`.)
 
-Note that there's also support deep in the code (in `flex_columns/spec/low_card_tables/helpers/database_helper.rb`) for defining connections to [Travis CI](https://travis-ci.org/)'s database options, so that Travis can run the tests automatically. Generally, you don't need to worry about this, but it's worth noting.
+Note that there's also support deep in the code (in `flex_columns/spec/flex_columns/helpers/database_helper.rb`) for defining connections to [Travis CI](https://travis-ci.org/)'s database options, so that Travis can run the tests automatically. Generally, you don't need to worry about this, but it's worth noting.
