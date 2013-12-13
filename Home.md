@@ -5,5 +5,5 @@ Schema-free, structured storage inside a RDBMS. Use a `VARCHAR`, `TEXT`, `CLOB`,
 * Introduction: [installation](wiki/Installation), [usage](wiki/Usage), [migrating existing JSON columns](wiki/Migrating-Existing-Columns)
 * Data Control: [using validations](wiki/Validations), [using "types"](wiki/Types), [ways you can access data](wiki/Data-Access), [column compression](wiki/Compression), [JSON aliases](wiki/JSON-Aliases), [unknown JSON keys](wiki/Unknown-Keys)
 * Method Semantics: [defining custom methods](wiki/Custom-Methods), [overriding methods](wiki/Overriding-Methods), [controlling method delegation](wiki/Controlling-Method-Delegation), [making methods private](wiki/Private-Methods), [including columns across tables](wiki/Including-Columns)
-* API: [bulk operations](wiki/Bulk-Operations), [API](wiki/API), [notifications](wiki/Notifications)
+* API: [bulk operations](wiki/Bulk-Operations), [notifications](wiki/Notifications)
 * [Support Matrix](wiki/Support-Matrix), [Running Specs](wiki/Running-Specs)
