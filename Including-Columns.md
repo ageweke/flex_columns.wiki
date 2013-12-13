@@ -25,3 +25,37 @@ Assuming a four-byte primary key, with an average first-name length of 5 charact
 
 If we store the user's hashed password (a surprisingly good choice for a flex column), locale, whether or not they've agreed to our terms of service, and custom background color in the flex column, we can easily end up with a JSON string that's 140 characters long. If we stored this directly in the `users` table, we would suddenly need 17.6 GiB of memory to fully cache the table &mdash; an increase of 286%! (Even if we stored this data directly in columns in the `users` table, it would still be an increase of 152% &mdash; the key is to get this data out of the `users` table entirely.)
 
+`flex_columns` offers built-in support for exactly this model:
+
+    class UserDetails < ActiveRecord::Base
+      self.primary_key = :user_id
+      belongs_to :user
+
+      flex_column :details do
+        field :password
+        field :locale
+        field :agreed_to_tos
+        field :background_color
+      end
+    end
+
+    class User < ActiveRecord::Base
+      has_one :user_detail
+      include_flex_columns_from :user_detail
+    end
+
+Now we can write code like:
+
+    my_user = User.find(...)
+    my_user.background_color # => 'green'
+    # You can also access it via the association...
+    my_user.user_detail.details.background_color # => 'green'
+    # ...or just via the flex-column name:
+    my_user.details.background_color # => 'green'
+    my_user.locale = 'fr_FR'
+
+...and so on.
+
+`include_flex_columns_from`
+
+(Note that `include_flex_columns_from` does not affect the _loading_ of the association in any way, shape, or form; you're still on your own to `:include` it, or risk N+1 queries. It also means that the associated object will not be loaded unless you request data from it; simply using `include_flex_columns_from`, on its own, has no performance penalty.)
