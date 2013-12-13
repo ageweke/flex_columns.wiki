@@ -56,6 +56,10 @@ Now we can write code like:
 
 ...and so on.
 
-`include_flex_columns_from`
+`include_flex_columns_from` requires an association name (which must be a `has_one` or `belongs_to` association), and includes all flex columns that are defined on that association. It also accepts the following options:
 
-(Note that `include_flex_columns_from` does not affect the _loading_ of the association in any way, shape, or form; you're still on your own to `:include` it, or risk N+1 queries. It also means that the associated object will not be loaded unless you request data from it; simply using `include_flex_columns_from`, on its own, has no performance penalty.)
+* `:prefix` (must be a String or Symbol): If supplied, then methods delegated (including the method that returns the flex-column object itself) will be prefixed with the given string, followed by an underscore. For example, if passed `foo`, then the above example would instead allow for `my_user.foo_background_color = 'green'`, `my_user.foo_details.locale`, and so on.
+* `:visibility` (must be `:private` or `:public`): If supplied and set to `:private`, then methods delegated will be marked as private to the including class. (If set to `:public`, they will be public; this is the default.)
+* `:delegate`: If supplied and set to `false`, then attributes and custom methods defined on each flex column will _not_ be automatically delegated from the class; only the flex-column accessor itself will be. (In the above example, `my_user.background_color` would not work; only `my_user.details.background_color` would.)
+
+Note that `include_flex_columns_from` does not affect the _loading_ of the association in any way, shape, or form; you're still on your own to `:include` it, or risk N+1 queries. It also means that the associated object will not be loaded unless you request data from it; simply using `include_flex_columns_from`, on its own, has no performance penalty.
