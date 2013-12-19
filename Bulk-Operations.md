@@ -24,4 +24,4 @@ The method `#create_flex_objects_from` accepts the name of the flex column for w
 
 The returned flex objects have a `#to_stored_data` method, which will return the proper format for storage in the database. They also have a `#to_json` method, which will always return pure, uncompressed JSON without a header, if you want that instead.
 
-Flex objects do not deserialize their JSON until required, so they maintain as high performance as possible &mdash; if you don't read or write any of their fields, you will not pay this performance penalty. (The `#check!` method that each flex-column object has will force it to deserialize internally, if you just want to validate the object or [delete unknown fields](Unknown-Keys) from it.)
+Flex objects do not deserialize their JSON until required, so they maintain as high performance as possible &mdash; if you don't read or write any of their fields, you will not pay this performance penalty. (The `#touch!` method that each flex-column object has will force it to deserialize internally, if you just want to validate the object or [delete unknown fields](Unknown-Keys) from it.)
